@@ -1,0 +1,19 @@
+- Input:
+    + DTO gồm 3 trường: username, password, confirmPassword
+    + Có thể nhận giá trị hợp lệ (password trùng confirmPassword) hoặc dữ liệu sai (khác nhau, null)
+
+- Output:
+    + Nếu hợp lệ -> tiếp tục đăng ký
+    + Nếu không hợp lệ -> trả về lỗi 400 kèm thông báo rõ ràng, không văng NullPointerException
+
+- Giải pháp 1 – Xử lý thủ công trong Controller/Service
+    + Trong Controller, sau khi nhận DTO, viết if (!password.equals(confirmPassword)) để kiểm tra
+    + Nếu sai → trả về lỗi
+    + Ưu điểm: đơn giản, dễ hiểu
+    + Nhược điểm: logic validation bị trộn vào Controller, khó tái sử dụng
+
+- Giải pháp 2 – Custom Validation Class-Level Annotation
+    + Tạo annotation @PasswordMatches gắn lên DTO
+    + Viết ConstraintValidator để so sánh 2 trường
+    + Ưu điểm: tách biệt logic khỏi Controller, dễ tái sử dụng cho form đổi mật khẩu, clean code
+    + Nhược điểm: cần thêm annotation + validator

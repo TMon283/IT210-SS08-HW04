@@ -1,0 +1,10 @@
+- Giải pháp 1:
+    + Boilerplate code: Ít
+    + Tái sử dụng cho form khác: Khó tái sử dụng
+    + Separation of Concerns: Vi phạm
+    + Khả năng mở rộng: Hạn chế
+- Giải pháp 2:
+    + Boilerplate code: Nhiều
+    + Tái sử dụng cho form khác: Dễ tái sử dụng
+    + Separation of Concerns: Chuẩn
+    + Khả năng mở rộng: Linh hoạt, mở rộng dễ dàng
